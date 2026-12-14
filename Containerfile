@@ -4,7 +4,7 @@
 # =============================================================================
 # BUILDER STAGE
 # =============================================================================
-FROM registry.access.redhat.com/ubi9/python-312:9.9-1796314436@sha256:6a56afa30bbafbda620f5c72de6b74272fd55efe7a2790432f6f33c1bf214485 AS builder
+FROM registry.access.redhat.com/ubi9/python-312:9.9-1797223081@sha256:9424f98c3bece624ceb883893a5a9364e524fefae2f92dda47ecf89350caf147 AS builder
 
 USER root
 
@@ -32,7 +32,7 @@ RUN .venv/bin/python -c "from rapidocr import RapidOCR, EngineType; RapidOCR(par
 # =============================================================================
 # RUNTIME STAGE
 # =============================================================================
-FROM registry.access.redhat.com/ubi9/python-312-minimal:9.9-1796252975@sha256:3de78e07a8dd91d26b5167bbbf8a3156b9d4c803ed694a1bfc59ac1c9593aeeb
+FROM registry.access.redhat.com/ubi9/python-312-minimal:9.9-1796907195@sha256:991a86cce2521b609c0e5f887a3630ca0b1c61bf47e7fb49db37bb406c7b6a25
 
 ARG APP_ROOT=/app-root
 WORKDIR /app-root
