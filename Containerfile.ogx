@@ -5,7 +5,7 @@
 # =============================================================================
 # BUILDER STAGE
 # =============================================================================
-FROM registry.access.redhat.com/ubi9/python-312:9.9-1797223081@sha256:9424f98c3bece624ceb883893a5a9364e524fefae2f92dda47ecf89350caf147 AS builder
+FROM registry.access.redhat.com/ubi9/python-312:9.9-1798008879@sha256:808aa8b97c56ff055beafc58f3bb37557ec422f97dcb78740434c04586d829a7 AS builder
 
 USER root
 
@@ -29,7 +29,7 @@ RUN uv sync --no-dev --no-install-project
 # =============================================================================
 # RUNTIME STAGE
 # =============================================================================
-FROM registry.access.redhat.com/ubi9/python-312-minimal:9.9-1796907195@sha256:991a86cce2521b609c0e5f887a3630ca0b1c61bf47e7fb49db37bb406c7b6a25
+FROM registry.access.redhat.com/ubi9/python-312-minimal:9.9-1798043925@sha256:cefb10a01046bcbe82749dac7ec0a3ec94e6795a046ef92b32d5348b804cd5c7
 
 ARG APP_ROOT=/app-root
 WORKDIR /app-root
